@@ -12,7 +12,7 @@ https://discord.gg/vQgYGJz
 36.2 Million Max Possible Supply
 
 ### Emission
-128 Block Rewards, Halving  every 86 days.  5% APR interest, halving every 86 days.  
+128 Block Rewards, Halving  every 86 days.
 _Currently at 64 Block Reward_
 
 ### Wallets
