@@ -3,8 +3,11 @@ Member API v2
 Member API is API which can be used by client application like SPA.
 
 https://safe.trade/api/v2/tickers
+
 https://safe.trade/api/v2/markets
+
 https://safe.trade/api/v2/tickers/safebtc
+
 https://safe.trade/api/v2/order_book?market=safebtc
 
 ### /v2/markets
