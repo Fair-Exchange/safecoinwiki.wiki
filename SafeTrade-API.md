@@ -10,6 +10,8 @@ https://safe.trade/api/v2/tickers/safebtc
 
 https://safe.trade/api/v2/order_book?market=safebtc
 
+https://safe.trade/api/v2/trades?market=safebtc
+
 ### /v2/markets
 ---
 ##### ***GET***
