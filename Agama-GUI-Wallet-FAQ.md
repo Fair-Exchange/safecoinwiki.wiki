@@ -27,6 +27,7 @@ First [Download](https://github.com/Fair-Exchange/safewallet/releases) the lates
 
 ### I Get This Error: "Unable to establish RPC Connection"
 This usually occurs when the Firewall and/or Antivirus is blocking the traffic.
-To solve this you need to allow the Wallet in the Firewall, and make an exception in the Antivirus or Windows Defender.
+To solve this you need to allow the Wallet in the Firewall, and make an exception in the Antivirus or Windows Defender and reboot the computer.
+If that dont solve the problem, you can disable RPC in the wallet settings. Click on Settings in the top right corner of the wallet, click on "App config (config.Json)" and then "Disable RPC". Click on "Save app config" and restart the wallet.
 
 
