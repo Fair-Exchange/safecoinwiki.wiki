@@ -1,12 +1,12 @@
 
 ### Where Can I Get A Wallet?
-We currently have GUI & Console Wallets for Windows, Mac and Linux/Ubuntu. But also a Webwallet for simpler tasks and easy access.<br>
-<https://safecoin.org/wallets> <<--- *GUI and Console Wallets*<br>
-<https://wallet.safecoin.org> <<--- *Web Wallet*
+We currently have GUI & Console Wallets for Windows, Mac, Linux/Ubuntu & Android. But also a Webwallet for easy access.<br>
+*GUI and Console Wallets:* <https://safecoin.org/wallets><br>
+*Web Wallet:* <https://wallet.safecoin.org><br>
+*Android Wallet:* <https://play.google.com/store/apps/details?id=org.safecoin.safecoinwallet>
 
 ### How Do I Update My Windows Wallet?
-If you have Version 0.27x you can just replace it with the new.
-However, if you have 0.26 or older version please follow the guide, and note that there are 2 folders. One named "**safecoin**" and another "**safewallet**".<br>
+Please follow the guide, and note that there are 2 folders. One named "**safecoin**" and another "**safewallet**".<br>
 **#** Backup/Copy **wallet.dat** from "*C:\Users\Your-Windows-Username\AppData\Roaming\Safecoin*" to a safe location<br>
 **#** Delete the 2 folders named "**safecoin**" and "**safewallet**" in "*C:\Users\Your-Windows-Username\AppData\Roaming*" <br>
 **#** [Download](https://github.com/Fair-Exchange/safewallet/releases) and extract the new wallet to where you want it to be (for instance a folder on the Desktop for easy access). <br>
@@ -30,4 +30,8 @@ This usually occurs when the Firewall and/or Antivirus is blocking the traffic.
 To solve this you need to allow the Wallet in the Firewall, and make an exception in the Antivirus or Windows Defender and reboot the computer.
 If that dont solve the problem, you can disable RPC in the wallet settings. Click on Settings in the top right corner of the wallet, click on "App config (config.Json)" and then "Disable RPC". Click on "Save app config" and restart the wallet.
 
-
+### I get this error when sending funds: "Your wallet.dat is not matching the blockchain. Please restart the wallet with -reindex param"
+This is a common issue amongst many coins and is caused by having many small transactions going to the wallet-address (like Mining to it without setting a minimum payout amount on the pool). This causes the send buffer to be reduced. 
+<br>**Short-Term Solution:** Consolidate the wallet by sending several smaller funds to yourself, and gradually increase those amounts until you can send everything in 1 go without errors.
+<br>**Long-Term Solution:** Check the pool settings or ask the Pool Operator to set a higher payout threshold.
+Some people prefer to mine to 1 address, and then transfer the funds to address No 2 like once a week/month, and use that as their main trading/sending address to avoid this issue completely.
