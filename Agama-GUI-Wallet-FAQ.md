@@ -6,7 +6,9 @@ We currently have GUI & Console Wallets for Windows, Mac, Linux/Ubuntu & Android
 *Android Wallet:* <https://play.google.com/store/apps/details?id=org.safecoin.safecoinwallet>
 
 ### How Do I Update My Windows Wallet?
-Please follow the guide, and note that there are 2 folders. One named "**safecoin**" and another "**safewallet**".<br>
+In most cases, all you need to do is Overwrite or Install the new wallet over the old one.<br>
+However, For when there is Local errors. Or when large Security Patches has been made to the Network that requires a Fresh Install, please follow the guide.
+And note that there are 2 folders. One named "**safecoin**" and another "**safewallet**".<br>
 **#** Backup/Copy **wallet.dat** from "*C:\Users\Your-Windows-Username\AppData\Roaming\Safecoin*" to a safe location<br>
 **#** Delete the 2 folders named "**safecoin**" and "**safewallet**" in "*C:\Users\Your-Windows-Username\AppData\Roaming*" <br>
 **#** [Download](https://github.com/Fair-Exchange/safewallet/releases) and extract the new wallet to where you want it to be (for instance a folder on the Desktop for easy access). <br>
