@@ -29,19 +29,12 @@ Follow the instructions on the same page to use your new deposit address and com
 For BTC 6 confirmations are necessary.
 For LTC 12 confirmations are necessary.
 
-Equihash based coins are taking currently 240 confirmations (between 4-6 hours) to deposit. This is due to the Z9s recent arrival, and to prevent 51% attacks.
+Equihash based coins are taking currently 120 confirmations (between 2-4 hours) to deposit.
 
 ### How can I withdraw coins from the exchange?
 
 Navigate to the Funds Page and select "Withdraw" next to the Currency you would like to withdraw. Follow the instructions on the same Page to complete your withdrawal.
-
-### What does “withdrawals are processed manually” mean?
-
-At the moment withdrawals from the exchange are processed and approved manually by an administrator to assure a smooth beta experience. Withdrawals will be processed automatically once we finish the beta phase.
-
-### Does the accepted state on the withdrawal page on the exchange mean that it has been withdrawn?
-
-Your withdrawal has been accepted for manual processing. Once your withdrawal is finished the status will update to "Done".
+Once your withdrawal is finished the status will update to "Done".
 
 ### What is necessary to add another coin to the exchange?
 
