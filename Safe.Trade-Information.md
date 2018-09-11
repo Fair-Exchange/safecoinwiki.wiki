@@ -4,9 +4,9 @@ Safe.Trade is the centralized part of our exchange plan, launching first.
 
 Currently in beta with multiple trading pairs, it will be combined with Fair.Exchange to provide decentralization benefits including atomic swaps.
 
-We require 2fa security on every account and withdrawals are currently done manually three times per day during the beta phase.
+We require 2fa security on every account
 
-***Deposits for Equihash coins are 240 confirmations (approx. 6 hours) as of 6/7/2018 due to ongoing Equihash attacks.
+***Deposits for Equihash coins are 120 confirmations (approx. 2-4 hours) 
 
 Please visit our [Discord](https://discord.gg/vQgYGJz) community, channel **#safetrade** for more information or help.
 
@@ -14,9 +14,7 @@ Please visit our [Discord](https://discord.gg/vQgYGJz) community, channel **#saf
 
 * SAFE/BTC
 * SAFE/LTC
-* SAFE/BTCZ
-* SAFE/XSG
-* ZEN/SAFE
-* SAFE/FSC
+* SAFE/DOGE
+* SAFE/SUSD
 
 New coins are added by community vote on https://vote.safe.trade. Each vote costs one Safecoin, with votes carrying over after the voting round ends so no vote is wasted.
