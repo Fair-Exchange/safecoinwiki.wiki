@@ -26,15 +26,15 @@ Follow the instructions on the same page to use your new deposit address and com
 
 ### How long does it take until I can use the deposited coins?
 
-For BTC 6 confirmations are necessary.
-For LTC 12 confirmations are necessary.
+For BTC 3 confirmations are necessary.
 
-Equihash based coins are taking currently 120 confirmations (between 2-4 hours) to deposit.
+Equihash & Zhash based coins are currently taking 48-120 confirmations (between 1-4 hours) to deposit. More information about deposit confirmation on SafeTrade.
 
 ### How can I withdraw coins from the exchange?
 
 Navigate to the Funds Page and select "Withdraw" next to the Currency you would like to withdraw. Follow the instructions on the same Page to complete your withdrawal.
 Once your withdrawal is finished the status will update to "Done".
+Large withdraws are processed manually. (ie: BTC limit for auto-withdraw is 0.25)
 
 ### What is necessary to add another coin to the exchange?
 
