@@ -28,7 +28,7 @@ Follow the instructions on the same page to use your new deposit address and com
 
 For BTC 3 confirmations are necessary.
 
-Equihash & Zhash based coins are currently taking 48-120 confirmations (between 1-4 hours) to deposit. More information about deposit confirmation on SafeTrade.
+Equihash & Zhash based coins are currently taking 48-90 confirmations (between 1-2 hours) to deposit. More information about deposit confirmation on SafeTrade.
 
 ### How can I withdraw coins from the exchange?
 
@@ -40,5 +40,5 @@ Large withdraws are processed manually. (ie: BTC limit for auto-withdraw is 0.25
 
 First, check out https://vote.safe.trade/. 
 
-There you can vote on which coin should be added next to the account. If you would like to see a coin that is not listed there, contact a SafeCoin team member and provide some information such as website, or block explorer for the coin and why you think it should be added.
+There you can vote on which coin should be added next to the account. If you would like to see a coin that is not listed there, please scroll down and read the section about requirements first. 
 
