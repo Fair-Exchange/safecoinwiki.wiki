@@ -6,7 +6,7 @@ Currently in beta with multiple trading pairs, it will be combined with Fair.Exc
 
 We require 2fa security on every account
 
-***Deposits for Equihash & Zhash coins are currently 48-120 confirmations (approx. 1-4 hours) 
+***Deposits for Equihash & Zhash coins are currently 48-120 confirmations (approx. 1-2 hours) 
 
 Please visit our [Discord](https://discord.gg/vQgYGJz) community, channel **#safetrade** for more information or help.
 
