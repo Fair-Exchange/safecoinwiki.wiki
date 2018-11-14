@@ -1,1 +1,1 @@
-_Is Your question not answered here? Please join us on ___[Discord](https://discord.gg/2Mpv2Mc)___ for live support_
+_Is Your question not answered here? Please join us on ___[Discord](https://discord.gg/Z6euxTE)___ for live support_
