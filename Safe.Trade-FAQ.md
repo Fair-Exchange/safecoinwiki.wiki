@@ -17,7 +17,7 @@ There are of course other options but these are tested and will get you started.
 
 ### How can I get my 2FA Login reset?
 
-This is currently possible by requesting assistance in our [Discord](https://discord.gg/vQgYGJz) #safetrade channel.
+This is currently possible by requesting assistance in our [Discord](https://discord.gg/vQgYGJz) #safetrade channel, or by submitting a [Support-ticket](https://support.safe.trade).
 
 ### How can I deposit to the exchange?
 
@@ -39,6 +39,6 @@ Large withdraws are processed manually. (ie: BTC limit for auto-withdraw is 0.25
 ### What is necessary to add another coin to the exchange?
 
 First, check out https://vote.safe.trade/. 
-
-There you can vote on which coin should be added next to the account. If you would like to see a coin that is not listed there, please scroll down and read the section about requirements first. 
+There you can vote on the Coin you want added to the Exchange. One Vote cost's One(1) Safecoin.
+If you would like to add a coin to be voted in, please scroll down on the page and read the section about requirements first. 
 
