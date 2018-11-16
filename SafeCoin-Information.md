@@ -13,7 +13,7 @@ https://discord.gg/vQgYGJz
 
 ### Emission
 128 Block Rewards, Reduction  Schedule: https://safecoin.org/wp-content/uploads/2018/06/HalvingSchedule.png  
-_Currently at **15** Block Reward_
+_Currently at **13** Block Reward_
 
 ### Wallets
 * https://safecoin.org/wallets/ 
@@ -28,17 +28,16 @@ _Currently at **15** Block Reward_
 * https://explorer.deepsky.space/
 
 ### Exchange 
-https://safe.trade
+* https://Safe.Trade
+* https://crex24.com
 
 ### Mining Calculator
 https://www.crypto-coinz.net/coin-info/?95-SafeCoin-SAFE-Equihash-calculator/
 
 ### Pools
 * https://equipool.1ds.us/getting_started
-* https://safecoin.miningspeed.com/
 * http://safecoin.catspool.org/
-* https://lucky-mining.com.ua/
-* http://pcmining.xyz:8080/
+* http://pcmining.xyz/
 * https://www.coorp.io/pool/safe
 * http://safecoinpool.club/
 * https://safe.nibirupool.com/
@@ -47,7 +46,12 @@ https://www.crypto-coinz.net/coin-info/?95-SafeCoin-SAFE-Equihash-calculator/
 * https://minermore.com/pool/SAFE
 * http://safe.bitpool.ro/
 * https://safe.suprnova.cc/
+* http://safe.pool.sexy/
+* https://safecoin.voidr.net/
+* https://safecoin.equihub.pro/
+* https://cryptocommunity.network/
 
 ### Message Boards
 * https://bitcoingarden.org/forum/index.php?topic=33149.0
 * https://bitcointalk.org/index.php?topic=2838370.0
+* https://forum.safecoin.org
