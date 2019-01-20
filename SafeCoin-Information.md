@@ -13,7 +13,6 @@ https://discord.gg/vQgYGJz
 
 ### Emission
 128 Block Rewards, Reduction  Schedule: https://safecoin.org/wp-content/uploads/2018/06/HalvingSchedule.png  
-_Currently at **13** Block Reward_
 
 ### Wallets
 * https://safecoin.org/wallets/ 
@@ -36,11 +35,8 @@ https://www.crypto-coinz.net/coin-info/?95-SafeCoin-SAFE-Equihash-calculator/
 
 ### Pools
 * https://equipool.1ds.us/getting_started
-* http://safecoin.catspool.org/
 * http://pcmining.xyz/
-* https://www.coorp.io/pool/safe
 * http://safecoinpool.club/
-* https://safe.nibirupool.com/
 * https://equigems.online/
 * https://safe.coinblockers.com/
 * https://minermore.com/pool/SAFE
