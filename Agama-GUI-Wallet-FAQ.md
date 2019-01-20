@@ -1,4 +1,4 @@
-### Agama Wallet & General Wallet FAQ
+
 #### - [Where can i get a wallet for my device?](#where-can-i-get-a-wallet)
 #### - [How do i Update my Windows Wallet?](#how-do-i-update-my-windows-wallet)
 #### - [How do i Backup my Wallet and Private Key's?](#how-do-i-backup-my-wallet-and-private-keys)
