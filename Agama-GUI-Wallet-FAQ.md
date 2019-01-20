@@ -1,9 +1,18 @@
+### Agama Wallet & General Wallet FAQ
+#### - [Where can i get a wallet for my device?](#where-can-i-get-a-wallet)
+#### - [How do i Update my Windows Wallet?](#how-do-i-update-my-windows-wallet)
+#### - [How do i Backup my Wallet and Private Key's?](#how-do-i-backup-my-wallet-and-private-keys)
+#### - [How do i Import my Paperwallet to the GUI Wallet?](#how-do-i-import-my-paperwallet-to-the-gui-wallet)
+#### - [Error: Unable to Establish RPC Connection](#i-get-this-error-unable-to-establish-rpc-connection)
+#### - [Error: Your Wallet.dat is not matching the blockchain, please restart with -reindex...](#i-get-this-error-when-sending-funds-your-walletdat-is-not-matching-the-blockchain-please-restart-the-wallet-with--reindex-param)
 
 ### Where Can I Get A Wallet?
 We currently have GUI & Console Wallets for Windows, Mac, Linux/Ubuntu & Android. But also a Webwallet for easy access.<br>
-*GUI and Console Wallets:* <https://safecoin.org/wallets><br>
-*Web Wallet:* <https://wallet.safecoin.org><br>
-*Android Wallet:* <https://play.google.com/store/apps/details?id=org.safecoin.safecoinwallet>
+**Agama's GUI, and Console Wallets:**  <https://safecoin.org/wallets><br>
+**Web Wallet:**  <https://wallet.safecoin.org> <br>
+**Android Wallet:**  <https://play.google.com/store/apps/details?id=org.safecoin.safecoinwallet><br>
+**Paper Wallet:**  <https://paper.safecoin.org/><br>
+**Sources (For Local & Offline Usage):** [Web Wallet](https://github.com/Fair-Exchange/MySafeCoinWallet) | [Paper Wallet](https://github.com/Fair-Exchange/SafeCoin-Paperwallet-Generator/)
 
 ### How Do I Update My Windows Wallet?
 In most cases, all you need to do is Overwrite or Install the new wallet over the old one, assuming that you have wallet.dat & Private Key's backed up.<br>
