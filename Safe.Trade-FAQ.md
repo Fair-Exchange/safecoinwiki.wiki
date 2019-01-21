@@ -1,23 +1,27 @@
 # FAQ
-_Special thank you to Qui!_
 
-### Where Can I Get A 2FA Login App For Safe.Trade?
+### I just registered but Can't Login
+When you register an account, an confirmation email is sent in order to activate the account. The mail could be in the Spam folder, so make sure to check that one too if you didn't get an email yet.
 
-There are alternatives to Google 2-Step Verification which is used by default. One is [Yandex.Key](https://play.google.com/store/apps/details?id=ru.yandex.key), another is [Authy](https://authy.com/).
+### I get "Wrong or expired code" repeatedly even after restarting the Browser with a new code
+Clear the Browser's cache & Double-check the Time on the Device. Set the Clock to update/sync via the network so it has the correct Time. Or see post below for an alternative 2fa app
 
-For those without a Smartphone, here are two Browser Plugins for Firefox and Chrome.
- 
-Authenticator for Chrome:  
-https://chrome.google.com/webstore/detail/authenticator/bhghoamapcdpbohphigoooaddinpkbai  
+### Where can i get a 2FA Login App for Safe.Trade?
 
-Authenticator for Firefox:  
-https://github.com/Authenticator-Extension/Authenticator/releases
+There are alternatives to Google 2-Step Verification which is used by default. Some alternatives are:<br>
+[Yandex.Key](https://play.google.com/store/apps/details?id=ru.yandex.key) _Android_<br>
+[Authy](https://authy.com/) _Android, IOS, Mac, Windows. Chrome plugin_<br>
+[FreeOTP](https://freeotp.github.io/) _Android, IOS_ <br>
+For those without a Smartphone, here are two Browser Plugins for Firefox and Chrome.<br>
+[Authenticator for Chrome](https://chrome.google.com/webstore/detail/authenticator/bhghoamapcdpbohphigoooaddinpkbai) <br>
+[Authenticator for Firefox](https://github.com/Authenticator-Extension/Authenticator/releases)
 
 There are of course other options but these are tested and will get you started.
 
 ### How can I get my 2FA Login reset?
 
 This is currently possible by requesting assistance in our [Discord](https://discord.gg/vQgYGJz) #safetrade channel, or by submitting a [Support-ticket](https://support.safe.trade).
+
 
 ### How can I deposit to the exchange?
 
@@ -28,7 +32,14 @@ Follow the instructions on the same page to use your new deposit address and com
 
 For BTC 3 confirmations are necessary.
 
-Equihash & Zhash based coins are currently taking 48-90 confirmations (between 1-2 hours) to deposit. More information about deposit confirmation on SafeTrade.
+Equihash & Zhash based coins are currently taking 48-120 confirmations (between 1-2 hours) to deposit. More information about deposit confirmation on SafeTrade.
+
+### I am mining from a pool and the exchange is not crediting me correctly
+There are a couple of reasons to Not mine directly to an exchange address, two of those are:<br>
+1. Server load. If a majority of the accounts on the exchange was to mine directly to the exchange it could potentially cause delays on deposits/withdrawals and unnecessary load on the servers. So to prevent this from happening, a temporary freeze is performed on those accounts. 
+ 
+2. You do not own the Private key for the exchange addresses. So whenever you store funds on an exchange you should be aware that the funds are not really Yours. Meaning, that if something should happen to an exchange, you do not have control of "your" funds.<br><br>
+The solution to this is simple. All you need to do is get a wallet for the Coin you are mining and only send funds to the exchange whenever you actually need to trade. Once you set the miners to your own wallet, submit a [Support-ticket](https://support.safe.trade) and ask to get your account unlocked. 
 
 ### How can I withdraw coins from the exchange?
 
