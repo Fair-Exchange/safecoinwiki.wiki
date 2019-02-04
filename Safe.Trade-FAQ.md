@@ -32,8 +32,8 @@ There are of course other options but these are tested and will get you started.
 ### How do i cancel an order?
 
 Login to SafeTrade and go to the Trade page.
-Let's say that you want to cancel a SAFE/LTC Bid or Ask, then navigate to that trading pair
-![Navigate To Traiding-Pair](https://github.com/Fair-Exchange/safecoinwiki/blob/master/Guides/SafeTrade/navigate_to.png)
+Let's say that you want to cancel a SAFE/LTC Bid or Ask, then navigate to that trading pair <br>
+![](https://github.com/Fair-Exchange/safecoinwiki/blob/master/Guides/SafeTrade/navigate_to.png)
 
 Look under "My Pending Orders" and click on the order that you want to cancel.
 ![](https://github.com/Fair-Exchange/safecoinwiki/blob/master/Guides/SafeTrade/pending_ordes.png) <br>
