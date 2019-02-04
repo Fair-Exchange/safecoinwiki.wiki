@@ -34,18 +34,18 @@ https://discord.gg/vQgYGJz
 https://www.crypto-coinz.net/coin-info/?95-SafeCoin-SAFE-Equihash-calculator/
 
 ### Pools
-* https://equipool.1ds.us/getting_started
-* http://pcmining.xyz/
-* http://safecoinpool.club/
-* https://equigems.online/
-* https://safe.coinblockers.com/
+* https://safe.coinblockers.com
+* https://equipool.1ds.us/getting_started 
+* https://safe.solopool.org
+* https://safecoin.voidr.net
+* http://www.macro-pool.com:8088
+* https://www.pcmining.xyz
 * https://minermore.com/pool/SAFE
-* http://safe.bitpool.ro/
-* https://safe.suprnova.cc/
-* http://safe.pool.sexy/
-* https://safecoin.voidr.net/
-* https://safecoin.equihub.pro/
-* https://cryptocommunity.network/
+* http://safecoinpool.club
+* https://equihash.pro
+* https://safe.bitpool.ro
+* https://safecoin.axepool.com
+* https://zergpool.com
 
 ### Message Boards
 * https://bitcoingarden.org/forum/index.php?topic=33149.0
