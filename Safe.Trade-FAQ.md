@@ -3,6 +3,7 @@
 #### - [I just registered an account, but can't login](#I-just-registered-but-Cant-Login) <br>
 #### - ["Wrong or expired code" when trying to login](#i-get-wrong-or-expired-code-repeatedly-even-after-restarting-the-browser-with-a-new-code) <br>
 #### - [Where can i get a 2FA Login App for Safe.Trade?](#where-can-i-get-a-2fa-login-app-for-safetrade) <br>
+#### - [How do i cancel an order?](#How-do-i-cancel-an-order) <br>
 #### - [How can I get my 2FA Login reset?](#how-can-i-get-my-2fa-login-reset) <br>
 #### - [How can i deposit to the exchange?](#how-can-i-deposit-to-the-exchange) <br>
 #### - [How long does it take until I can use the deposited coins?](#how-long-does-it-take-until-i-can-use-the-deposited-coins) <br>
@@ -27,6 +28,16 @@ For those without a Smartphone, here are two Browser Plugins for Firefox and Chr
 [Authenticator for Firefox](https://github.com/Authenticator-Extension/Authenticator/releases)
 
 There are of course other options but these are tested and will get you started.
+
+### How do i cancel an order?
+
+Login to SafeTrade and go to the Trade page.
+Let's say that you want to cancel a SAFE/LTC Bid or Ask, then navigate to that trading pair
+![Navigate To Traiding-Pair](https://github.com/Fair-Exchange/safecoinwiki/blob/master/Guides/SafeTrade/navigate_to.png)
+
+Look under "My Pending Orders" and click on the order that you want to cancel.
+![](https://github.com/Fair-Exchange/safecoinwiki/blob/master/Guides/SafeTrade/pending_ordes.png) <br>
+Click Ok on the popup to confirm.
 
 ### How can I get my 2FA Login reset?
 
