@@ -66,7 +66,7 @@ The solution to this is simple. All you need to do is get a wallet for the Coin 
 
 Navigate to the Funds Page and select "Withdraw" next to the Currency you would like to withdraw. Follow the instructions on the same Page to complete your withdrawal.
 Once your withdrawal is finished the status will update to "Done".
-Large withdraws are processed manually. (ie: BTC limit for auto-withdraw is 0.25)
+Large withdraws are processed manually from cold storage.
 
 ### What is necessary to add another coin to the exchange?
 
