@@ -7,6 +7,8 @@ Currently in beta with multiple trading pairs, it will be combined with Fair.Exc
 
 We require 2fa security on every account
 
+We have a [Widget for Android](https://play.google.com/store/apps/details?id=org.safecoin.safetrade.safetradewidget)   to see current price, high & low and 24h volume for coins trading on SafeTrade
+
 ***Deposit confirmations varies depending on the coin, but also if there are ongoing security issues on a chain or suspicions of such. The general setting is between 1 and 2 hours. *(Approximately 48-120 confirmations for Equihash & Zhash)*
 
 Please visit our [Discord](https://discord.gg/vQgYGJz) community for more information or the [Support](https://support.safe.trade) for help.
