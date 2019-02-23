@@ -1,3 +1,4 @@
+![](https://github.com/Fair-Exchange/safecoinwiki/blob/master/Logos/SafeTrade/SafeTrade-Logo-Plus-Text.png)
 https://safe.trade
 
 Safe.Trade is the centralized part of our exchange plan, launching first.
