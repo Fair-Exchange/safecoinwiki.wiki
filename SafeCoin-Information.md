@@ -1,4 +1,4 @@
-# What is Safecoin?
+![](https://github.com/Fair-Exchange/safecoinwiki/blob/master/Logos/SafeCoin/SafeCoin-Logo-with-text.png)
 
 Safecoin is a decentralized, community-centric project forked from [Komodo](https://komodoplatform.com/), leveraging Zcash and our own innovations, creating a new and Safe cryptocurrency.
 
@@ -12,14 +12,14 @@ https://discord.gg/vQgYGJz
 36.2 Million Max Possible Supply
 
 ### Emission
-128 Block Rewards, Reduction  Schedule: https://safecoin.org/wp-content/uploads/2018/06/HalvingSchedule.png  
+Started at 128 Block Rewards. Reduction Schedule: https://safecoin.org/wp-content/uploads/2018/06/HalvingSchedule.png  
 
 ### Wallets
 * https://safecoin.org/wallets/ 
 * https://github.com/Fair-Exchange/safewallet/releases
 * https://wallet.safecoin.org/  Web Wallet
 * https://paper.safecoin.org/  Paper Wallet
-* https://play.google.com/store/apps/details?id=org.safecoin.safecoinwallet  Andriod Wallet
+* https://play.google.com/store/apps/details?id=org.safecoin.safecoinwallet  Android Wallet
 
 ### Block Explorers
 * https://explorer.safecoin.org/
@@ -29,6 +29,7 @@ https://discord.gg/vQgYGJz
 ### Exchange 
 * https://Safe.Trade
 * https://crex24.com
+* https://graviex.net
 
 ### Mining Calculator
 https://www.crypto-coinz.net/coin-info/?95-SafeCoin-SAFE-Equihash-calculator/
@@ -39,10 +40,8 @@ https://www.crypto-coinz.net/coin-info/?95-SafeCoin-SAFE-Equihash-calculator/
 * https://safe.solopool.org
 * https://safecoin.voidr.net
 * http://www.macro-pool.com:8088
-* https://www.pcmining.xyz
 * https://minermore.com/pool/SAFE
 * http://safecoinpool.club
-* https://equihash.pro
 * https://safe.bitpool.ro
 * https://safecoin.axepool.com
 * https://zergpool.com
