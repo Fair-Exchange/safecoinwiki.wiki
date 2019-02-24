@@ -3,10 +3,11 @@
 Safecoin is a decentralized, community-centric project forked from [Komodo](https://komodoplatform.com/), leveraging Zcash and our own innovations, creating a new and Safe cryptocurrency.
 
 ### Website
-https://safecoin.org
+* https://safecoin.org
 
-### Discord
-https://discord.gg/vQgYGJz
+### Discord ![Discord](https://github.com/Fair-Exchange/safecoinwiki/blob/master/Logos/Discord-Logo-Color_30.png) <br>
+Discord is our home and where we are most active.   <br>
+* https://discord.gg/vQgYGJz
 
 ### Supply
 36.2 Million Max Possible Supply
@@ -45,6 +46,13 @@ https://www.crypto-coinz.net/coin-info/?95-SafeCoin-SAFE-Equihash-calculator/
 * https://safe.bitpool.ro
 * https://safecoin.axepool.com
 * https://zergpool.com
+
+### Social Medial
+* https://twitter.com/safecoins
+* https://www.facebook.com/safecoins/
+* https://www.reddit.com/r/SafeCoins/
+* http://blog.safecoin.org/
+* https://t.me/joinchat/HCqlLxEEFR_SQPd9VjSpBw ![Telegram](https://github.com/Fair-Exchange/safecoinwiki/blob/master/Logos/telegram_28.png) <br>
 
 ### Message Boards
 * https://bitcoingarden.org/forum/index.php?topic=33149.0
