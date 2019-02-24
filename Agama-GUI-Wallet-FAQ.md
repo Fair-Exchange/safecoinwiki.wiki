@@ -1,10 +1,13 @@
 
-#### - [Where can i get a wallet for my device?](#where-can-i-get-a-wallet)
-#### - [How do i Update my Windows Wallet?](#how-do-i-update-my-windows-wallet)
-#### - [How do i Backup my Wallet and Private Key's?](#how-do-i-backup-my-wallet-and-private-keys)
-#### - [How do i Import my Paperwallet to the GUI Wallet?](#how-do-i-import-my-paperwallet-to-the-gui-wallet)
-#### - [Error: Unable to Establish RPC Connection](#i-get-this-error-unable-to-establish-rpc-connection)
-#### - [Error: Your Wallet.dat is not matching the blockchain, please restart with -reindex...](#i-get-this-error-when-sending-funds-your-walletdat-is-not-matching-the-blockchain-please-restart-the-wallet-with--reindex-param)
+#### * [Where can i get a wallet for my device?](#where-can-i-get-a-wallet)
+#### * [How do i Update my Windows Wallet?](#how-do-i-update-my-windows-wallet)
+#### * [How do i Backup my Wallet and Private Key's?](#how-do-i-backup-my-wallet-and-private-keys)
+#### * [How do i Import my Paperwallet to the GUI Wallet?](#how-do-i-import-my-paperwallet-to-the-gui-wallet)
+#### * [Error: Unable to Establish RPC Connection](#i-get-this-error-unable-to-establish-rpc-connection)
+#### * [Error: Your Wallet.dat is not matching the blockchain, please restart with -reindex...](#i-get-this-error-when-sending-funds-your-walletdat-is-not-matching-the-blockchain-please-restart-the-wallet-with--reindex-param) <br>
+<br>
+
+***
 
 ### Where Can I Get A Wallet?
 We currently have GUI & Console Wallets for Windows, Mac, Linux/Ubuntu & Android. But also a Webwallet for easy access.<br>
