@@ -49,3 +49,12 @@ This is a common issue amongst many coins and is caused by having many small tra
 <br>**Short-Term Solution:** Consolidate the wallet by sending several smaller funds to yourself, and gradually increase those amounts until you can send everything in 1 go without errors.
 <br>**Long-Term Solution:** Check the pool settings or ask the Pool Operator to set a higher payout threshold.
 Some people prefer to mine to 1 address, and then transfer the funds to address No 2 like once a week/month, and use that as their main trading/sending address to avoid this issue completely.
+
+### How to Reindex the Wallet
+1. Start the Safewallet. On the first screen, Click the **Activate Coin** button.
+2. Select **Safecoin [SAFE]** in the list and Click on the **Native Mode** button.
+3. Select **Deamon Param: Reindexing blocks from disk** and click on **Activate Coin** <br>
+This procedure can take several hours. <br>
+**DO NOT CLOSE THE WALLET DURING REINDEX** <br><br>
+<a href="https://github.com/Fair-Exchange/safecoinwiki/blob/master/Guides/reindex-wallet.gif" target="_blank"><img src="https://github.com/Fair-Exchange/safecoinwiki/blob/master/Guides/reindex-wallet.gif" 
+width="630" height="419" border="10" /></a>
