@@ -1,15 +1,22 @@
 # FAQ
-
-#### - [I just registered an account, but can't login](#I-just-registered-but-Cant-Login) <br>
-#### - ["Wrong or expired code" when trying to login](#i-get-wrong-or-expired-code-repeatedly-even-after-restarting-the-browser-with-a-new-code) <br>
+### *Account - Login - 2FA*
+ #### - [I just registered an account, but can't login](#I-just-registered-but-Cant-Login) <br>
+ #### - ["Wrong or expired code" when trying to login](#i-get-wrong-or-expired-code-repeatedly-even-after-restarting-the-browser-with-a-new-code) <br>
 #### - [Where can i get a 2FA Login App for Safe.Trade?](#where-can-i-get-a-2fa-login-app-for-safetrade) <br>
-#### - [How do i cancel an order?](#How-do-i-cancel-an-order) <br>
 #### - [How can I get my 2FA Login reset?](#how-can-i-get-my-2fa-login-reset) <br>
-#### - [How can i deposit to the exchange?](#how-can-i-deposit-to-the-exchange) <br>
-#### - [How long does it take until I can use the deposited coins?](#how-long-does-it-take-until-i-can-use-the-deposited-coins) <br>
 #### - [I am mining from a pool and the exchange is not crediting me correctly](#i-am-mining-from-a-pool-and-the-exchange-is-not-crediting-me-correctly) <br>
+
+### *How To's*
+#### - [How do i cancel an order?](#How-do-i-cancel-an-order) <br>
+#### - [How can i deposit to the exchange?](#how-can-i-deposit-to-the-exchange) <br>
 #### - [How can I withdraw coins from the exchange?](#how-can-i-withdraw-coins-from-the-exchange) <br>
+
+### *General Questions*
+#### - [How long does it take until I can use the deposited coins?](#how-long-does-it-take-until-i-can-use-the-deposited-coins) <br>
 #### - [What is necessary to add another coin to the exchange?](#what-is-necessary-to-add-another-coin-to-the-exchange)
+<br>
+
+***
 
 ### I just registered but Can't Login
 When you register an account, an confirmation email is sent in order to activate the account. The mail could be in the Spam folder, so make sure to check that one too if you didn't get an email yet.
