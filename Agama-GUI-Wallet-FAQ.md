@@ -4,7 +4,8 @@
 #### * [How do i Backup my Wallet and Private Key's?](#how-do-i-backup-my-wallet-and-private-keys)
 #### * [How do i Import my Paperwallet to the GUI Wallet?](#how-do-i-import-my-paperwallet-to-the-gui-wallet)
 #### * [Error: Unable to Establish RPC Connection](#i-get-this-error-unable-to-establish-rpc-connection)
-#### * [Error: Your Wallet.dat is not matching the blockchain, please restart with -reindex...](#i-get-this-error-when-sending-funds-your-walletdat-is-not-matching-the-blockchain-please-restart-the-wallet-with--reindex-param) <br>
+#### * [Error: Your Wallet.dat is not matching the blockchain, please restart with -reindex...](#i-get-this-error-when-sending-funds-your-walletdat-is-not-matching-the-blockchain-please-restart-the-wallet-with--reindex-param)
+#### * [How to Reindex the wallet](#How-to-Reindex-the-Wallet) <br>
 <br>
 
 ***
@@ -51,6 +52,7 @@ This is a common issue amongst many coins and is caused by having many small tra
 Some people prefer to mine to 1 address, and then transfer the funds to address No 2 like once a week/month, and use that as their main trading/sending address to avoid this issue completely.
 
 ### How to Reindex the Wallet
+In some cases you need to re-index the blocks that are saved on the Hard drive. It could for instance be because of a major upgrade or fork, but also because the wallet was not closed properly. 
 1. Start the Safewallet. On the first screen, Click the **Activate Coin** button.
 2. Select **Safecoin [SAFE]** in the list and Click on the **Native Mode** button.
 3. Select **Deamon Param: Reindexing blocks from disk** and click on **Activate Coin** <br>
