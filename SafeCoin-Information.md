@@ -13,7 +13,7 @@ Discord is our home and where we are most active.   <br>
 36.2 Million Max Possible Supply
 
 ### Emission
-Started at 128 Block Rewards. Reduction Schedule: https://safecoin.org/wp-content/uploads/2018/06/HalvingSchedule.png  
+Started at 128 Block Rewards. Reduction Schedule: https://github.com/Fair-Exchange/safecoinwiki/blob/master/Updated_Rewards_Schedule.png  
 
 ### Wallets
 * https://safecoin.org/wallets/ 
