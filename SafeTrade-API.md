@@ -8,7 +8,7 @@ https://safe.trade/api/v2/peatio/public/markets
 
 https://safe.trade/api/v2/peatio/public/markets/safebtc/trades
 
-https://safe.trade/api/v2/order_book?market=safebtc
+https://safe.trade/api/v2/peatio/public/markets/safebtc/order-book
 
 https://safe.trade/api/v2/peatio/public/markets/safebtc/trades
 
