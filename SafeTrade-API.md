@@ -10,8 +10,6 @@ https://safe.trade/api/v2/peatio/public/markets/safebtc/trades
 
 https://safe.trade/api/v2/peatio/public/markets/safebtc/order-book
 
-https://safe.trade/api/v2/peatio/public/markets/safebtc/trades
-
 https://safe.trade/api/v2/peatio/public/markets/safebtc/depth
 
 # SafeTrade User API v2
