@@ -2,541 +2,705 @@ Member API v2
 =============
 Member API is API which can be used by client application like SPA.
 
-https://safe.trade/api/v2/tickers
+https://safe.trade/api/v2/peatio/public/markets/tickers
 
-https://safe.trade/api/v2/markets
+https://safe.trade/api/v2/peatio/public/markets
 
-https://safe.trade/api/v2/tickers/safebtc
+https://safe.trade/api/v2/peatio/public/markets/safebtc/trades
 
 https://safe.trade/api/v2/order_book?market=safebtc
 
-https://safe.trade/api/v2/trades?market=safebtc
+https://safe.trade/api/v2/peatio/public/markets/safebtc/trades
 
-### /v2/markets
----
-##### ***GET***
-**Summary:** Get all available markets.
+# SafeTrade User API v2
+API for SafeTrade application.
 
-**Description:** Get all available markets.
 
-**Responses**
+### Security
+**Bearer**  
 
-| Code | Description |
-| ---- | ----------- |
-| 200 | Get all available markets. |
+|apiKey|*API Key*|
+|---|---|
+|Name|JWT|
+|In|header|
 
-### /v2/tickers
----
-##### ***GET***
-**Summary:** Get ticker of all markets.
+### /public/health/ready
 
-**Description:** Get ticker of all markets.
+#### GET
+##### Description:
 
-**Responses**
+Get application readiness status
 
-| Code | Description |
-| ---- | ----------- |
-| 200 | Get ticker of all markets. |
-
-### /v2/tickers/{market}
----
-##### ***GET***
-**Summary:** Get ticker of specific market.
-
-**Description:** Get ticker of specific market.
-
-**Parameters**
-
-| Name | Located in | Description | Required | Schema |
-| ---- | ---------- | ----------- | -------- | ---- |
-| market | path | Unique market id. It's always in the form of xxxyyy, where xxx is the base currency code, yyy is the quote currency code, e.g. 'btcusd'. All available markets can be found at /api/v2/markets. | Yes | string |
-
-**Responses**
+##### Responses
 
 | Code | Description |
 | ---- | ----------- |
-| 200 | Get ticker of specific market. |
+| 200 | Get application readiness status |
 
-### /v2/members/me
----
-##### ***GET***
-**Summary:** Get your profile and accounts info.
+### /public/health/alive
 
-**Description:** Get your profile and accounts info.
+#### GET
+##### Description:
 
-**Responses**
+Get application liveness status
 
-| Code | Description |
-| ---- | ----------- |
-| 200 | Get your profile and accounts info. |
-
-### /v2/deposits
----
-##### ***GET***
-**Summary:** Get your deposits history.
-
-**Description:** Get your deposits history.
-
-**Parameters**
-
-| Name | Located in | Description | Required | Schema |
-| ---- | ---------- | ----------- | -------- | ---- |
-| currency | query | Currency value contains usd,btc,xrp,bch,ltc,dash,eth,trst,USD,BTC,XRP,BCH,LTC,DASH,ETH,TRST | No | string |
-| limit | query | Set result limit. | No | integer |
-| state | query |  | No | string |
-
-**Responses**
+##### Responses
 
 | Code | Description |
 | ---- | ----------- |
-| 200 | Get your deposits history. |
+| 200 | Get application liveness status |
 
-### /v2/deposit
----
-##### ***GET***
-**Summary:** Get details of specific deposit.
+### /public/version
 
-**Description:** Get details of specific deposit.
+#### GET
+##### Description:
 
-**Parameters**
+Get running Peatio version and build details.
 
-| Name | Located in | Description | Required | Schema |
-| ---- | ---------- | ----------- | -------- | ---- |
-| txid | query |  | Yes | string |
-
-**Responses**
+##### Responses
 
 | Code | Description |
 | ---- | ----------- |
-| 200 | Get details of specific deposit. |
+| 200 | Get running Peatio version and build details. |
 
-### /v2/deposit_address
----
-##### ***GET***
-**Summary:** Where to deposit. The address field could be empty when a new address is generating (e.g. for bitcoin), you should try again later in that case.
+### /public/timestamp
 
-**Description:** Where to deposit. The address field could be empty when a new address is generating (e.g. for bitcoin), you should try again later in that case.
+#### GET
+##### Description:
 
-**Parameters**
+Get server current time, in seconds since Unix epoch.
 
-| Name | Located in | Description | Required | Schema |
-| ---- | ---------- | ----------- | -------- | ---- |
-| currency | query | The account to which you want to deposit. Available values: usd, btc, xrp, bch, ltc, dash, eth, trst, USD, BTC, XRP, BCH, LTC, DASH, ETH, TRST | Yes | string |
-
-**Responses**
-
-| Code | Description |
-| ---- | ----------- |
-| 200 | Where to deposit. The address field could be empty when a new address is generating (e.g. for bitcoin), you should try again later in that case. |
-
-### /v2/orders
----
-##### ***GET***
-**Summary:** Get your orders, results is paginated.
-
-**Description:** Get your orders, results is paginated.
-
-**Parameters**
-
-| Name | Located in | Description | Required | Schema |
-| ---- | ---------- | ----------- | -------- | ---- |
-| market | query | Unique market id. It's always in the form of xxxyyy, where xxx is the base currency code, yyy is the quote currency code, e.g. 'btcusd'. All available markets can be found at /api/v2/markets. | Yes | string |
-| state | query | Filter order by state, default to 'wait' (active orders). | No | string |
-| limit | query | Limit the number of returned orders, default to 100. | No | integer |
-| page | query | Specify the page of paginated results. | No | integer |
-| order_by | query | If set, returned orders will be sorted in specific order, default to 'asc'. | No | string |
-
-**Responses**
-
-| Code | Description |
-| ---- | ----------- |
-| 200 | Get your orders, results is paginated. |
-
-##### ***POST***
-**Summary:** Create a Sell/Buy order.
-
-**Description:** Create a Sell/Buy order.
-
-**Parameters**
-
-| Name | Located in | Description | Required | Schema |
-| ---- | ---------- | ----------- | -------- | ---- |
-| market | formData | Unique market id. It's always in the form of xxxyyy, where xxx is the base currency code, yyy is the quote currency code, e.g. 'btcusd'. All available markets can be found at /api/v2/markets. | Yes | string |
-| side | formData | Either 'sell' or 'buy'. | Yes | string |
-| volume | formData | The amount user want to sell/buy. An order could be partially executed, e.g. an order sell 5 btc can be matched with a buy 3 btc order, left 2 btc to be sold; in this case the order's volume would be '5.0', its remaining_volume would be '2.0', its executed volume is '3.0'. | Yes | string |
-| price | formData | Price for each unit. e.g. If you want to sell/buy 1 btc at 3000 usd, the price is '3000.0' | No | string |
-| ord_type | formData |  | No | string |
-
-**Responses**
-
-| Code | Description |
-| ---- | ----------- |
-| 201 | Create a Sell/Buy order. |
-
-### /v2/orders/multi
----
-##### ***POST***
-**Summary:** Create multiple sell/buy orders.
-
-**Description:** Create multiple sell/buy orders.
-
-**Parameters**
-
-| Name | Located in | Description | Required | Schema |
-| ---- | ---------- | ----------- | -------- | ---- |
-| market | formData | Unique market id. It's always in the form of xxxyyy, where xxx is the base currency code, yyy is the quote currency code, e.g. 'btcusd'. All available markets can be found at /api/v2/markets. | Yes | string |
-| orders[side] | formData | Either 'sell' or 'buy'. | Yes | [ string ] |
-| orders[volume] | formData | The amount user want to sell/buy. An order could be partially executed, e.g. an order sell 5 btc can be matched with a buy 3 btc order, left 2 btc to be sold; in this case the order's volume would be '5.0', its remaining_volume would be '2.0', its executed volume is '3.0'. | Yes | [ string ] |
-| orders[price] | formData | Price for each unit. e.g. If you want to sell/buy 1 btc at 3000 usd, the price is '3000.0' | No | [ string ] |
-| orders[ord_type] | formData |  | No | [ string ] |
-
-**Responses**
-
-| Code | Description |
-| ---- | ----------- |
-| 201 | Create multiple sell/buy orders. |
-
-### /v2/orders/clear
----
-##### ***POST***
-**Summary:** Cancel all my orders.
-
-**Description:** Cancel all my orders.
-
-**Parameters**
-
-| Name | Located in | Description | Required | Schema |
-| ---- | ---------- | ----------- | -------- | ---- |
-| side | formData | If present, only sell orders (asks) or buy orders (bids) will be canncelled. | No | string |
-
-**Responses**
-
-| Code | Description |
-| ---- | ----------- |
-| 201 | Cancel all my orders. |
-
-### /v2/order
----
-##### ***GET***
-**Summary:** Get information of specified order.
-
-**Description:** Get information of specified order.
-
-**Parameters**
-
-| Name | Located in | Description | Required | Schema |
-| ---- | ---------- | ----------- | -------- | ---- |
-| id | query | Unique order id. | Yes | integer |
-
-**Responses**
-
-| Code | Description |
-| ---- | ----------- |
-| 200 | Get information of specified order. |
-
-### /v2/order/delete
----
-##### ***POST***
-**Summary:** Cancel an order.
-
-**Description:** Cancel an order.
-
-**Parameters**
-
-| Name | Located in | Description | Required | Schema |
-| ---- | ---------- | ----------- | -------- | ---- |
-| id | formData | Unique order id. | Yes | integer |
-
-**Responses**
-
-| Code | Description |
-| ---- | ----------- |
-| 201 | Cancel an order. |
-
-### /v2/order_book
----
-##### ***GET***
-**Summary:** Get the order book of specified market.
-
-**Description:** Get the order book of specified market.
-
-**Parameters**
-
-| Name | Located in | Description | Required | Schema |
-| ---- | ---------- | ----------- | -------- | ---- |
-| market | query | Unique market id. It's always in the form of xxxyyy, where xxx is the base currency code, yyy is the quote currency code, e.g. 'btcusd'. All available markets can be found at /api/v2/markets. | Yes | string |
-| asks_limit | query | Limit the number of returned sell orders. Default to 20. | No | integer |
-| bids_limit | query | Limit the number of returned buy orders. Default to 20. | No | integer |
-
-**Responses**
-
-| Code | Description |
-| ---- | ----------- |
-| 200 | Get the order book of specified market. |
-
-### /v2/depth
----
-##### ***GET***
-**Summary:** Get depth or specified market. Both asks and bids are sorted from highest price to lowest.
-
-**Description:** Get depth or specified market. Both asks and bids are sorted from highest price to lowest.
-
-**Parameters**
-
-| Name | Located in | Description | Required | Schema |
-| ---- | ---------- | ----------- | -------- | ---- |
-| market | query | Unique market id. It's always in the form of xxxyyy, where xxx is the base currency code, yyy is the quote currency code, e.g. 'btcusd'. All available markets can be found at /api/v2/markets. | Yes | string |
-| limit | query | Limit the number of returned price levels. Default to 300. | No | integer |
-
-**Responses**
-
-| Code | Description |
-| ---- | ----------- |
-| 200 | Get depth or specified market. Both asks and bids are sorted from highest price to lowest. |
-
-### /v2/trades
----
-##### ***GET***
-**Summary:** Get recent trades on market, each trade is included only once. Trades are sorted in reverse creation order.
-
-**Description:** Get recent trades on market, each trade is included only once. Trades are sorted in reverse creation order.
-
-**Parameters**
-
-| Name | Located in | Description | Required | Schema |
-| ---- | ---------- | ----------- | -------- | ---- |
-| market | query | Unique market id. It's always in the form of xxxyyy, where xxx is the base currency code, yyy is the quote currency code, e.g. 'btcusd'. All available markets can be found at /api/v2/markets. | Yes | string |
-| limit | query | Limit the number of returned trades. Default to 50. | No | integer |
-| timestamp | query | An integer represents the seconds elapsed since Unix epoch. If set, only trades executed before the time will be returned. | No | integer |
-| from | query | Trade id. If set, only trades created after the trade will be returned. | No | integer |
-| to | query | Trade id. If set, only trades created before the trade will be returned. | No | integer |
-| order_by | query | If set, returned trades will be sorted in specific order, default to 'desc'. | No | string |
-
-**Responses**
-
-| Code | Description |
-| ---- | ----------- |
-| 200 | Get recent trades on market, each trade is included only once. Trades are sorted in reverse creation order. |
-
-### /v2/trades/my
----
-##### ***GET***
-**Summary:** Get your executed trades. Trades are sorted in reverse creation order.
-
-**Description:** Get your executed trades. Trades are sorted in reverse creation order.
-
-**Parameters**
-
-| Name | Located in | Description | Required | Schema |
-| ---- | ---------- | ----------- | -------- | ---- |
-| market | query | Unique market id. It's always in the form of xxxyyy, where xxx is the base currency code, yyy is the quote currency code, e.g. 'btcusd'. All available markets can be found at /api/v2/markets. | Yes | string |
-| limit | query | Limit the number of returned trades. Default to 50. | No | integer |
-| timestamp | query | An integer represents the seconds elapsed since Unix epoch. If set, only trades executed before the time will be returned. | No | integer |
-| from | query | Trade id. If set, only trades created after the trade will be returned. | No | integer |
-| to | query | Trade id. If set, only trades created before the trade will be returned. | No | integer |
-| order_by | query | If set, returned trades will be sorted in specific order, default to 'desc'. | No | string |
-
-**Responses**
-
-| Code | Description |
-| ---- | ----------- |
-| 200 | Get your executed trades. Trades are sorted in reverse creation order. |
-
-### /v2/k
----
-##### ***GET***
-**Summary:** Get OHLC(k line) of specific market.
-
-**Description:** Get OHLC(k line) of specific market.
-
-**Parameters**
-
-| Name | Located in | Description | Required | Schema |
-| ---- | ---------- | ----------- | -------- | ---- |
-| market | query | Unique market id. It's always in the form of xxxyyy, where xxx is the base currency code, yyy is the quote currency code, e.g. 'btcusd'. All available markets can be found at /api/v2/markets. | Yes | string |
-| limit | query | Limit the number of returned data points, default to 30. | No | integer |
-| period | query | Time period of K line, default to 1. You can choose between 1, 5, 15, 30, 60, 120, 240, 360, 720, 1440, 4320, 10080 | No | integer |
-| timestamp | query | An integer represents the seconds elapsed since Unix epoch. If set, only k-line data after that time will be returned. | No | integer |
-
-**Responses**
-
-| Code | Description |
-| ---- | ----------- |
-| 200 | Get OHLC(k line) of specific market. |
-
-### /v2/k_with_pending_trades
----
-##### ***GET***
-**Summary:** Get K data with pending trades, which are the trades not included in K data yet, because there's delay between trade generated and processed by K data generator.
-
-**Description:** Get K data with pending trades, which are the trades not included in K data yet, because there's delay between trade generated and processed by K data generator.
-
-**Parameters**
-
-| Name | Located in | Description | Required | Schema |
-| ---- | ---------- | ----------- | -------- | ---- |
-| market | query | Unique market id. It's always in the form of xxxyyy, where xxx is the base currency code, yyy is the quote currency code, e.g. 'btcusd'. All available markets can be found at /api/v2/markets. | Yes | string |
-| trade_id | query | The trade id of the first trade you received. | Yes | integer |
-| limit | query | Limit the number of returned data points, default to 30. | No | integer |
-| period | query | Time period of K line, default to 1. You can choose between 1, 5, 15, 30, 60, 120, 240, 360, 720, 1440, 4320, 10080 | No | integer |
-| timestamp | query | An integer represents the seconds elapsed since Unix epoch. If set, only k-line data after that time will be returned. | No | integer |
-
-**Responses**
-
-| Code | Description |
-| ---- | ----------- |
-| 200 | Get K data with pending trades, which are the trades not included in K data yet, because there's delay between trade generated and processed by K data generator. |
-
-### /v2/timestamp
----
-##### ***GET***
-**Summary:** Get server current time, in seconds since Unix epoch.
-
-**Description:** Get server current time, in seconds since Unix epoch.
-
-**Responses**
+##### Responses
 
 | Code | Description |
 | ---- | ----------- |
 | 200 | Get server current time, in seconds since Unix epoch. |
 
-### /v2/withdraws
----
-##### ***GET***
-**Summary:** List your withdraws as paginated collection.
+### /public/member-levels
 
-**Description:** List your withdraws as paginated collection.
+#### GET
+##### Description:
 
-**Parameters**
+Returns hash of minimum levels and the privileges they provide.
+
+##### Responses
+
+| Code | Description |
+| ---- | ----------- |
+| 200 | Returns hash of minimum levels and the privileges they provide. |
+
+### /public/markets/{market}/tickers
+
+#### GET
+##### Description:
+
+Get ticker of specific market.
+
+##### Parameters
 
 | Name | Located in | Description | Required | Schema |
 | ---- | ---------- | ----------- | -------- | ---- |
-| currency | query | Any supported currencies: usd,btc,xrp,bch,ltc,dash,eth,trst,USD,BTC,XRP,BCH,LTC,DASH,ETH,TRST. | No | string |
+| market | path |  | Yes | string |
+
+##### Responses
+
+| Code | Description |
+| ---- | ----------- |
+| 200 | Get ticker of specific market. |
+
+### /public/markets/tickers
+
+#### GET
+##### Description:
+
+Get ticker of all markets.
+
+##### Responses
+
+| Code | Description |
+| ---- | ----------- |
+| 200 | Get ticker of all markets. |
+
+### /public/markets/{market}/k-line
+
+#### GET
+##### Description:
+
+Get OHLC(k line) of specific market.
+
+##### Parameters
+
+| Name | Located in | Description | Required | Schema |
+| ---- | ---------- | ----------- | -------- | ---- |
+| market | path |  | Yes | string |
+| period | query | Time period of K line, default to 1. You can choose between 1, 5, 15, 30, 60, 120, 240, 360, 720, 1440, 4320, 10080 | No | integer |
+| time_from | query | An integer represents the seconds elapsed since Unix epoch. If set, only k-line data after that time will be returned. | No | integer |
+| time_to | query | An integer represents the seconds elapsed since Unix epoch. If set, only k-line data till that time will be returned. | No | integer |
+| limit | query | Limit the number of returned data points default to 30. Ignored if time_from and time_to are given. | No | integer |
+
+##### Responses
+
+| Code | Description |
+| ---- | ----------- |
+| 200 | Get OHLC(k line) of specific market. |
+
+### /public/markets/{market}/depth
+
+#### GET
+##### Description:
+
+Get depth or specified market. Both asks and bids are sorted from highest price to lowest.
+
+##### Parameters
+
+| Name | Located in | Description | Required | Schema |
+| ---- | ---------- | ----------- | -------- | ---- |
+| market | path |  | Yes | string |
+| limit | query | Limit the number of returned price levels. Default to 300. | No | integer |
+
+##### Responses
+
+| Code | Description |
+| ---- | ----------- |
+| 200 | Get depth or specified market. Both asks and bids are sorted from highest price to lowest. |
+
+### /public/markets/{market}/trades
+
+#### GET
+##### Description:
+
+Get recent trades on market, each trade is included only once. Trades are sorted in reverse creation order.
+
+##### Parameters
+
+| Name | Located in | Description | Required | Schema |
+| ---- | ---------- | ----------- | -------- | ---- |
+| market | path |  | Yes | string |
+| limit | query | Limit the number of returned trades. Default to 100. | No | integer |
+| page | query | Specify the page of paginated results. | No | integer |
+| timestamp | query | An integer represents the seconds elapsed since Unix epoch.If set, only trades executed before the time will be returned. | No | integer |
+| order_by | query | If set, returned trades will be sorted in specific order, default to 'desc'. | No | string |
+
+##### Responses
+
+| Code | Description | Schema |
+| ---- | ----------- | ------ |
+| 200 | Get recent trades on market, each trade is included only once. Trades are sorted in reverse creation order. | [ [Trade](#trade) ] |
+
+### /public/markets/{market}/order-book
+
+#### GET
+##### Description:
+
+Get the order book of specified market.
+
+##### Parameters
+
+| Name | Located in | Description | Required | Schema |
+| ---- | ---------- | ----------- | -------- | ---- |
+| market | path |  | Yes | string |
+| asks_limit | query | Limit the number of returned sell orders. Default to 20. | No | integer |
+| bids_limit | query | Limit the number of returned buy orders. Default to 20. | No | integer |
+
+##### Responses
+
+| Code | Description | Schema |
+| ---- | ----------- | ------ |
+| 200 | Get the order book of specified market. | [ [OrderBook](#orderbook) ] |
+
+### /public/markets
+
+#### GET
+##### Description:
+
+Get all available markets.
+
+##### Responses
+
+| Code | Description | Schema |
+| ---- | ----------- | ------ |
+| 200 | Get all available markets. | [ [Market](#market) ] |
+
+### /public/currencies
+
+#### GET
+##### Description:
+
+Get list of currencies
+
+##### Parameters
+
+| Name | Located in | Description | Required | Schema |
+| ---- | ---------- | ----------- | -------- | ---- |
+| type | query | Currency type | No | string |
+
+##### Responses
+
+| Code | Description | Schema |
+| ---- | ----------- | ------ |
+| 200 | Get list of currencies | [ [Currency](#currency) ] |
+
+### /public/currencies/{id}
+
+#### GET
+##### Description:
+
+Get a currency
+
+##### Parameters
+
+| Name | Located in | Description | Required | Schema |
+| ---- | ---------- | ----------- | -------- | ---- |
+| id | path | Currency code. | Yes | string |
+
+##### Responses
+
+| Code | Description | Schema |
+| ---- | ----------- | ------ |
+| 200 | Get a currency | [Currency](#currency) |
+
+### /account/transactions
+
+#### GET
+##### Description:
+
+Get your transactions history.
+
+##### Parameters
+
+| Name | Located in | Description | Required | Schema |
+| ---- | ---------- | ----------- | -------- | ---- |
+| currency | query | Currency code | No | string |
+| order_by | query | Sorting order | No | string |
+| time_from | query | An integer represents the seconds elapsed since Unix epoch. | No | integer |
+| time_to | query | An integer represents the seconds elapsed since Unix epoch. | No | integer |
+| limit | query | Limit the number of returned transactions. Default to 100. | No | integer |
+| page | query | Specify the page of paginated results. | No | integer |
+
+##### Responses
+
+| Code | Description |
+| ---- | ----------- |
+| 200 | Get your transactions history. |
+
+### /account/balances/{currency}
+
+#### GET
+##### Description:
+
+Get user account by currency
+
+##### Parameters
+
+| Name | Located in | Description | Required | Schema |
+| ---- | ---------- | ----------- | -------- | ---- |
+| currency | path | The currency code. | Yes | string |
+
+##### Responses
+
+| Code | Description | Schema |
+| ---- | ----------- | ------ |
+| 200 | Get user account by currency | [Account](#account) |
+
+### /account/balances
+
+#### GET
+##### Description:
+
+Get list of user accounts
+
+##### Responses
+
+| Code | Description | Schema |
+| ---- | ----------- | ------ |
+| 200 | Get list of user accounts | [ [Account](#account) ] |
+
+### /account/deposit_address/{currency}
+
+#### GET
+##### Description:
+
+Returns deposit address for account you want to deposit to by currency. The address may be blank because address generation process is still in progress. If this case you should try again later.
+
+##### Parameters
+
+| Name | Located in | Description | Required | Schema |
+| ---- | ---------- | ----------- | -------- | ---- |
+| currency | path | The account you want to deposit to. | Yes | string |
+| address_format | query | Address format legacy/cash | No | string |
+
+##### Responses
+
+| Code | Description | Schema |
+| ---- | ----------- | ------ |
+| 200 | Returns deposit address for account you want to deposit to by currency. The address may be blank because address generation process is still in progress. If this case you should try again later. | [Deposit](#deposit) |
+
+### /account/deposits/{txid}
+
+#### GET
+##### Description:
+
+Get details of specific deposit.
+
+##### Parameters
+
+| Name | Located in | Description | Required | Schema |
+| ---- | ---------- | ----------- | -------- | ---- |
+| txid | path | Deposit transaction id | Yes | string |
+
+##### Responses
+
+| Code | Description | Schema |
+| ---- | ----------- | ------ |
+| 200 | Get details of specific deposit. | [Deposit](#deposit) |
+
+### /account/deposits
+
+#### GET
+##### Description:
+
+Get your deposits history.
+
+##### Parameters
+
+| Name | Located in | Description | Required | Schema |
+| ---- | ---------- | ----------- | -------- | ---- |
+| currency | query | Currency code | No | string |
+| state | query |  | No | string |
+| limit | query | Number of deposits per page (defaults to 100, maximum is 100). | No | integer |
 | page | query | Page number (defaults to 1). | No | integer |
-| limit | query | Number of withdraws per page (defaults to 100, maximum is 1000). | No | integer |
 
-**Responses**
+##### Responses
 
-| Code | Description |
-| ---- | ----------- |
-| 200 | List your withdraws as paginated collection. |
+| Code | Description | Schema |
+| ---- | ----------- | ------ |
+| 200 | Get your deposits history. | [ [Deposit](#deposit) ] |
 
-##### ***POST***
-**Summary:** [DEPRECATED] Create withdraw.
+### /account/withdraws
 
-**Description:** [DEPRECATED] Create withdraw.
+#### POST
+##### Description:
 
-**Parameters**
+Creates new crypto withdrawal.
 
-| Name | Located in | Description | Required | Schema |
-| ---- | ---------- | ----------- | -------- | ---- |
-| currency | formData | Any supported currency: usd,btc,xrp,bch,ltc,dash,eth,trst,USD,BTC,XRP,BCH,LTC,DASH,ETH,TRST. | Yes | string |
-| amount | formData | Withdraw amount without fees. | Yes | double |
-| rid | formData | The shared recipient ID. | Yes | string |
-
-**Responses**
-
-| Code | Description |
-| ---- | ----------- |
-| 201 | [DEPRECATED] Create withdraw. |
-
-### /v2/sessions
----
-##### ***POST***
-**Summary:** Create new user session.
-
-**Description:** Create new user session.
-
-**Responses**
-
-| Code | Description |
-| ---- | ----------- |
-| 201 | Create new user session. |
-
-##### ***DELETE***
-**Summary:** Delete all user sessions.
-
-**Description:** Delete all user sessions.
-
-**Responses**
-
-| Code | Description |
-| ---- | ----------- |
-| 204 | Delete all user sessions. |
-
-### /v2/solvency/liability_proofs/latest
----
-##### ***GET***
-**Summary:** Returns newest liability proof record for given currency.
-
-**Description:** Returns newest liability proof record for given currency.
-
-**Parameters**
+##### Parameters
 
 | Name | Located in | Description | Required | Schema |
 | ---- | ---------- | ----------- | -------- | ---- |
-| currency | query | The code of any currency with type 'coin'. | Yes | string |
+| otp | formData | OTP to perform action | Yes | integer |
+| rid | formData | Wallet address on the Blockchain. | Yes | string |
+| currency | formData | The currency code. | Yes | string |
+| amount | formData | The amount to withdraw. | Yes | double |
+| note | formData | Optional metadata to be applied to the transaction. Used to tag transactions with memorable comments. | No | string |
 
-**Responses**
+##### Responses
 
 | Code | Description |
 | ---- | ----------- |
-| 200 | Returns newest liability proof record for given currency. |
+| 201 | Creates new crypto withdrawal. |
 
-### /v2/solvency/liability_proofs/partial_tree/mine
----
-##### ***GET***
-**Summary:** Returns newest partial tree record for member account of specified currency.
+#### GET
+##### Description:
 
-**Description:** Returns newest partial tree record for member account of specified currency.
+List your withdraws as paginated collection.
 
-**Parameters**
+##### Parameters
 
 | Name | Located in | Description | Required | Schema |
 | ---- | ---------- | ----------- | -------- | ---- |
-| currency | query | The code of any currency with type 'coin'. | Yes | string |
+| currency | query | Currency code. | No | string |
+| limit | query | Number of withdraws per page (defaults to 100, maximum is 100). | No | integer |
+| page | query | Page number (defaults to 1). | No | integer |
 
-**Responses**
+##### Responses
+
+| Code | Description | Schema |
+| ---- | ----------- | ------ |
+| 200 | List your withdraws as paginated collection. | [ [Withdraw](#withdraw) ] |
+
+### /market/trades
+
+#### GET
+##### Description:
+
+Get your executed trades. Trades are sorted in reverse creation order.
+
+##### Parameters
+
+| Name | Located in | Description | Required | Schema |
+| ---- | ---------- | ----------- | -------- | ---- |
+| market | query |  | No | string |
+| limit | query | Limit the number of returned trades. Default to 100. | No | integer |
+| page | query | Specify the page of paginated results. | No | integer |
+| time_from | query | An integer represents the seconds elapsed since Unix epoch.If set, only trades executed after the time will be returned. | No | integer |
+| time_to | query | An integer represents the seconds elapsed since Unix epoch.If set, only trades executed before the time will be returned. | No | integer |
+| order_by | query | If set, returned trades will be sorted in specific order, default to 'desc'. | No | string |
+
+##### Responses
+
+| Code | Description | Schema |
+| ---- | ----------- | ------ |
+| 200 | Get your executed trades. Trades are sorted in reverse creation order. | [ [Trade](#trade) ] |
+
+### /market/orders/cancel
+
+#### POST
+##### Description:
+
+Cancel all my orders.
+
+##### Parameters
+
+| Name | Located in | Description | Required | Schema |
+| ---- | ---------- | ----------- | -------- | ---- |
+| market | formData |  | No | string |
+| side | formData | If present, only sell orders (asks) or buy orders (bids) will be canncelled. | No | string |
+
+##### Responses
+
+| Code | Description | Schema |
+| ---- | ----------- | ------ |
+| 201 | Cancel all my orders. | [Order](#order) |
+
+### /market/orders/{id}/cancel
+
+#### POST
+##### Description:
+
+Cancel an order.
+
+##### Parameters
+
+| Name | Located in | Description | Required | Schema |
+| ---- | ---------- | ----------- | -------- | ---- |
+| id | path |  | Yes | integer |
+
+##### Responses
 
 | Code | Description |
 | ---- | ----------- |
-| 200 | Returns newest partial tree record for member account of specified currency. |
+| 201 | Cancel an order. |
 
-### /v2/fees/withdraw
----
-##### ***GET***
-**Summary:** Returns withdraw fees for currencies.
+### /market/orders
 
-**Description:** Returns withdraw fees for currencies.
+#### POST
+##### Description:
 
-**Responses**
+Create a Sell/Buy order.
 
-| Code | Description |
-| ---- | ----------- |
-| 200 | Returns withdraw fees for currencies. |
+##### Parameters
 
-### /v2/fees/deposit
----
-##### ***GET***
-**Summary:** Returns deposit fees for currencies.
+| Name | Located in | Description | Required | Schema |
+| ---- | ---------- | ----------- | -------- | ---- |
+| market | formData |  | Yes | string |
+| side | formData |  | Yes | string |
+| volume | formData |  | Yes | double |
+| ord_type | formData |  | No | string |
+| price | formData |  | Yes | double |
 
-**Description:** Returns deposit fees for currencies.
+##### Responses
 
-**Responses**
+| Code | Description | Schema |
+| ---- | ----------- | ------ |
+| 201 | Create a Sell/Buy order. | [Order](#order) |
 
-| Code | Description |
-| ---- | ----------- |
-| 200 | Returns deposit fees for currencies. |
+#### GET
+##### Description:
 
-### /v2/fees/trading
----
-##### ***GET***
-**Summary:** Returns trading fees for markets.
+Get your orders, results is paginated.
 
-**Description:** Returns trading fees for markets.
+##### Parameters
 
-**Responses**
+| Name | Located in | Description | Required | Schema |
+| ---- | ---------- | ----------- | -------- | ---- |
+| market | query |  | No | string |
+| state | query | Filter order by state. | No | string |
+| limit | query | Limit the number of returned orders, default to 100. | No | integer |
+| page | query | Specify the page of paginated results. | No | integer |
+| order_by | query | If set, returned orders will be sorted in specific order, default to "desc". | No | string |
+| ord_type | query | Filter order by ord_type. | No | string |
+| type | query | Filter order by type. | No | string |
 
-| Code | Description |
-| ---- | ----------- |
-| 200 | Returns trading fees for markets. |
+##### Responses
+
+| Code | Description | Schema |
+| ---- | ----------- | ------ |
+| 200 | Get your orders, results is paginated. | [ [Order](#order) ] |
+
+### /market/orders/{id}
+
+#### GET
+##### Description:
+
+Get information of specified order.
+
+##### Parameters
+
+| Name | Located in | Description | Required | Schema |
+| ---- | ---------- | ----------- | -------- | ---- |
+| id | path |  | Yes | integer |
+
+##### Responses
+
+| Code | Description | Schema |
+| ---- | ----------- | ------ |
+| 200 | Get information of specified order. | [Order](#order) |
+
+### Models
+
+
+#### Trade
+
+Get your executed trades. Trades are sorted in reverse creation order.
+
+| Name | Type | Description | Required |
+| ---- | ---- | ----------- | -------- |
+| id | string | Trade ID. | No |
+| price | double | Trade price. | No |
+| volume | double | Trade volume. | No |
+| funds | double | Trade funds. | No |
+| market | string | Trade market id. | No |
+| created_at | string | Trade create time in iso8601 format. | No |
+| taker_type | string | Trade maker order type (sell or buy). | No |
+| side | string | Trade side. | No |
+| order_id | integer | Order id. | No |
+
+#### OrderBook
+
+Get the order book of specified market.
+
+| Name | Type | Description | Required |
+| ---- | ---- | ----------- | -------- |
+| asks | [ [Order](#order) ] | Asks in orderbook | No |
+| bids | [ [Order](#order) ] | Bids in orderbook | No |
+
+#### Order
+
+Get your orders, results is paginated.
+
+| Name | Type | Description | Required |
+| ---- | ---- | ----------- | -------- |
+| id | integer | Unique order id. | No |
+| side | string | Either 'sell' or 'buy'. | No |
+| ord_type | string | Type of order, either 'limit' or 'market'. | No |
+| price | double | Price for each unit. e.g.If you want to sell/buy 1 btc at 3000 usd, the price is '3000.0' | No |
+| avg_price | double | Average execution price, average of price in trades. | No |
+| state | string | One of 'wait', 'done', or 'cancel'.An order in 'wait' is an active order, waiting fulfillment;a 'done' order is an order fulfilled;'cancel' means the order has been canceled. | No |
+| market | string | The market in which the order is placed, e.g. 'btcusd'.All available markets can be found at /api/v2/markets. | No |
+| created_at | string | Order create time in iso8601 format. | No |
+| updated_at | string | Order updated time in iso8601 format. | No |
+| origin_volume | double | The amount user want to sell/buy.An order could be partially executed,e.g. an order sell 5 btc can be matched with a buy 3 btc order,left 2 btc to be sold; in this case the order's volume would be '5.0',its remaining_volume would be '2.0', its executed volume is '3.0'. | No |
+| remaining_volume | double | The remaining volume, see 'volume'. | No |
+| executed_volume | double | The executed volume, see 'volume'. | No |
+| trades_count | integer | Count of trades. | No |
+| trades | [ [Trade](#trade) ] | Trades wiht this order. | No |
+
+#### Market
+
+Get all available markets.
+
+| Name | Type | Description | Required |
+| ---- | ---- | ----------- | -------- |
+| id | string | Unique market id. It's always in the form of xxxyyy,where xxx is the base currency code, yyy is the quotecurrency code, e.g. 'btcusd'. All available markets canbe found at /api/v2/markets. | No |
+| name | string | Market name. | No |
+| base_unit | string | Market Base unit. | No |
+| quote_unit | string | Market Quote unit. | No |
+| ask_fee | double | Market ask fee. | No |
+| bid_fee | double | Market bid fee. | No |
+| min_price | double | Minimum order price. | No |
+| max_price | double | Maximum order price. | No |
+| min_amount | double | Minimum order amount. | No |
+| amount_precision | double | Precision for order amount. | No |
+| price_precision | double | Precision for order price. | No |
+| state | string | Market state defines if user can see/trade on current market. | No |
+
+#### Currency
+
+Get a currency
+
+| Name | Type | Description | Required |
+| ---- | ---- | ----------- | -------- |
+| id | string | Currency code. | No |
+| name | string | Currency name | No |
+| symbol | string | Currency symbol | No |
+| explorer_transaction | string | Currency transaction exprorer url template | No |
+| explorer_address | string | Currency address exprorer url template | No |
+| type | string | Currency type | No |
+| deposit_fee | string | Currency deposit fee | No |
+| min_deposit_amount | string | Minimal deposit amount | No |
+| withdraw_fee | string | Currency withdraw fee | No |
+| min_withdraw_amount | string | Minimal withdraw amount | No |
+| withdraw_limit_24h | string | Currency 24h withdraw limit | No |
+| withdraw_limit_72h | string | Currency 72h withdraw limit | No |
+| base_factor | string | Currency base factor | No |
+| precision | string | Currency precision | No |
+| icon_url | string | Currency icon | No |
+| min_confirmations | string | Number of confirmations required for confirming deposit or withdrawal | No |
+
+#### Account
+
+Get list of user accounts
+
+| Name | Type | Description | Required |
+| ---- | ---- | ----------- | -------- |
+| currency | string | Currency code. | No |
+| balance | double | Account balance. | No |
+| locked | double | Account locked funds. | No |
+
+#### Deposit
+
+Get your deposits history.
+
+| Name | Type | Description | Required |
+| ---- | ---- | ----------- | -------- |
+| id | integer | Unique deposit id. | No |
+| currency | string | Deposit currency id. | No |
+| amount | double | Deposit amount. | No |
+| fee | double | Deposit fee. | No |
+| txid | string | Deposit transaction id. | No |
+| confirmations | integer | Number of deposit confirmations. | No |
+| state | string | Deposit state. | No |
+| created_at | string | The datetime when deposit was created. | No |
+| completed_at | string | The datetime when deposit was completed.. | No |
+
+#### Withdraw
+
+List your withdraws as paginated collection.
+
+| Name | Type | Description | Required |
+| ---- | ---- | ----------- | -------- |
+| id | integer | The withdrawal id. | No |
+| currency | string | The currency code. | No |
+| type | string | The withdrawal type | No |
+| amount | string | The withdrawal amount | No |
+| fee | double | The exchange fee. | No |
+| blockchain_txid | string | The withdrawal transaction id. | No |
+| rid | string | The beneficiary ID or wallet address on the Blockchain. | No |
+| state | string | The withdrawal state. | No |
+| confirmations | integer | Number of confirmations. | No |
+| note | string | Withdraw note. | No |
+| created_at | string | The datetimes for the withdrawal. | No |
+| updated_at | string | The datetimes for the withdrawal. | No |
+| done_at | string | The datetime when withdraw was completed | No |
+
+#### Transactions
+
+| Name | Type | Description | Required |
+| ---- | ---- | ----------- | -------- |
+| address | string | Recipient address of transaction. | No |
+| currency | string | Transaction currency id. | No |
+| amount | double | Transaction amount. | No |
+| fee | double | Transaction fee. | No |
+| txid | string | Transaction id. | No |
+| state | string | Transaction state. | No |
+| note | string | Withdraw note. | No |
+| updated_at | string | Transaction updated time in iso8601 format. | No |
+| type | string | Type of transaction | No |
+
+#### Member
+
+| Name | Type | Description | Required |
+| ---- | ---- | ----------- | -------- |
+| uid | string | Member UID. | No |
+| email | string | Member email. | No |
+| accounts | [ [Account](#account) ] | Member accounts. | No |
