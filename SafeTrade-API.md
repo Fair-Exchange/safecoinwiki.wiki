@@ -13,7 +13,16 @@ https://safe.trade/api/v2/peatio/public/markets/safebtc/order-book
 https://safe.trade/api/v2/peatio/public/markets/safebtc/depth
 
 # SafeTrade User API v2
-API for SafeTrade application.
+API for Peatio application.
+
+## Version: 2.4.0
+
+**Contact information:**  
+openware.com  
+https://www.openware.com  
+hello@openware.com  
+
+**License:** https://github.com/rubykube/peatio/blob/master/LICENSE.md
 
 ### Security
 **Bearer**  
@@ -22,6 +31,30 @@ API for SafeTrade application.
 |---|---|
 |Name|JWT|
 |In|header|
+
+### /public/webhooks/{event}
+
+#### POST
+##### Description:
+
+Bitgo Transfer Webhook
+
+##### Parameters
+
+| Name | Located in | Description | Required | Schema |
+| ---- | ---------- | ----------- | -------- | ---- |
+| event | path | Name of event can be deposit or withdraw | Yes | string |
+| type | formData | Type of event. | Yes | string |
+| hash | formData | Transfer txid. | Yes | string |
+| transfer | formData | Transfer id. | Yes | string |
+| coin | formData | Currency code. | Yes | string |
+| wallet | formData | Wallet id. | Yes | string |
+
+##### Responses
+
+| Code | Description |
+| ---- | ----------- |
+| 201 | Bitgo Transfer Webhook |
 
 ### /public/trading_fees
 
@@ -200,7 +233,6 @@ Get recent trades on market, each trade is included only once. Trades are sorted
 | ---- | ---------- | ----------- | -------- | ---- |
 | market | path |  | Yes | string |
 | limit | query | Limit the number of returned trades. Default to 100. | No | integer |
-| page | query | Specify the page of paginated results. | No | integer |
 | timestamp | query | An integer represents the seconds elapsed since Unix epoch.If set, only trades executed before the time will be returned. | No | integer |
 | order_by | query | If set, returned trades will be sorted in specific order, default to 'desc'. | No | string |
 
@@ -244,6 +276,15 @@ Get all available markets.
 | ---- | ---------- | ----------- | -------- | ---- |
 | limit | query | Limit the number of returned paginations. Defaults to 100. | No | integer |
 | page | query | Specify the page of paginated results. | No | integer |
+| ordering | query | If set, returned values will be sorted in specific order, defaults to 'asc'. | No | string |
+| order_by | query | Name of the field, which result will be ordered by. | No | string |
+| base_unit | query | Strict filter for base unit | No | string |
+| quote_unit | query | Strict filter for quote unit | No | string |
+| search | query |  | No | json |
+| search[base_code] | query | Search base currency code using LIKE | No | string |
+| search[quote_code] | query | Search qoute currency code using LIKE | No | string |
+| search[base_name] | query | Search base currency name using LIKE | No | string |
+| search[quote_name] | query | Search quote currency name using LIKE | No | string |
 
 ##### Responses
 
@@ -306,6 +347,9 @@ Get your transactions history.
 | order_by | query | Sorting order | No | string |
 | time_from | query | An integer represents the seconds elapsed since Unix epoch. | No | integer |
 | time_to | query | An integer represents the seconds elapsed since Unix epoch. | No | integer |
+| deposit_state | query | Filter deposits by states. | No | string |
+| withdraw_state | query | Filter withdraws by states. | No | string |
+| txid | query | Transaction id. | No | string |
 | limit | query | Limit the number of returned transactions. Default to 100. | No | integer |
 | page | query | Specify the page of paginated results. | No | integer |
 
@@ -349,6 +393,8 @@ List your withdraws as paginated collection.
 | ---- | ---------- | ----------- | -------- | ---- |
 | currency | query | Currency code. | No | string |
 | limit | query | Number of withdraws per page (defaults to 100, maximum is 100). | No | integer |
+| state | query | Filter withdrawals by states. | No | string |
+| rid | query | Wallet address on the Blockchain. | No | string |
 | page | query | Page number (defaults to 1). | No | integer |
 
 ##### Responses
@@ -504,7 +550,8 @@ Get your deposits history.
 | Name | Located in | Description | Required | Schema |
 | ---- | ---------- | ----------- | -------- | ---- |
 | currency | query | Currency code | No | string |
-| state | query |  | No | string |
+| state | query | Filter deposits by states. | No | string |
+| txid | query | Deposit transaction id. | No | string |
 | limit | query | Number of deposits per page (defaults to 100, maximum is 100). | No | integer |
 | page | query | Page number (defaults to 1). | No | integer |
 
@@ -546,6 +593,10 @@ Get list of user accounts
 | ---- | ---------- | ----------- | -------- | ---- |
 | limit | query | Limit the number of returned paginations. Defaults to 100. | No | integer |
 | page | query | Specify the page of paginated results. | No | integer |
+| nonzero | query | Filter non zero balances. | No | Boolean |
+| search | query |  | No | json |
+| search[currency_code] | query |  | No | string |
+| search[currency_name] | query |  | No | string |
 
 ##### Responses
 
@@ -608,7 +659,7 @@ Cancel an order.
 
 | Name | Located in | Description | Required | Schema |
 | ---- | ---------- | ----------- | -------- | ---- |
-| id | path |  | Yes | integer |
+| id | path |  | Yes | string |
 
 ##### Responses
 
@@ -649,12 +700,16 @@ Get your orders, result is paginated.
 | Name | Located in | Description | Required | Schema |
 | ---- | ---------- | ----------- | -------- | ---- |
 | market | query |  | No | string |
+| base_unit | query |  | No | string |
+| quote_unit | query |  | No | string |
 | state | query | Filter order by state. | No | string |
 | limit | query | Limit the number of returned orders, default to 100. | No | integer |
 | page | query | Specify the page of paginated results. | No | integer |
 | order_by | query | If set, returned orders will be sorted in specific order, default to "desc". | No | string |
 | ord_type | query | Filter order by ord_type. | No | string |
 | type | query | Filter order by type. | No | string |
+| time_from | query | An integer represents the seconds elapsed since Unix epoch.If set, only orders created after the time will be returned. | No | integer |
+| time_to | query | An integer represents the seconds elapsed since Unix epoch.If set, only orders created before the time will be returned. | No | integer |
 
 ##### Responses
 
@@ -673,7 +728,7 @@ Get information of specified order.
 
 | Name | Located in | Description | Required | Schema |
 | ---- | ---------- | ----------- | -------- | ---- |
-| id | path |  | Yes | integer |
+| id | path |  | Yes | string |
 
 ##### Responses
 
@@ -711,16 +766,16 @@ Get ticker of all markets (For response doc see /:market/tickers/ response).
 
 | Name | Type | Description | Required |
 | ---- | ---- | ----------- | -------- |
-| buy | double | Best buy (highest) price in current orderbook (0.0 if there is no buy orders) | No |
-| sell | double | Best sell (lowest) price in current orderbook (0.0 if there is no sell orders) | No |
 | low | double | The lowest trade price during last 24 hours (0.0 if no trades executed during last 24 hours) | No |
 | high | double | The highest trade price during last 24 hours (0.0 if no trades executed during last 24 hours) | No |
 | open | double | Price of the first trade executed 24 hours ago or less | No |
 | last | double | The last executed trade price | No |
-| volume | double | Total amount of trades executed during last 24 hours (recalculated once in 15 minuets) | No |
+| volume | double | Total volume of trades executed during last 24 hours | No |
+| amount | double | Total amount of trades executed during last 24 hours | No |
 | vol | double | Alias to volume | No |
 | avg_price | double | Average price more precisely VWAP is calculated by adding up the total traded for every transaction(price multiplied by the number of shares traded) and then dividing by the total shares traded | No |
 | price_change_percent | string | Price change in the next format +3.19%.Price change is calculated using next formula (last - open) / open * 100% | No |
+| at | integer | Timestamp of ticker | No |
 
 #### Trade
 
@@ -757,6 +812,7 @@ Get your orders, result is paginated.
 | Name | Type | Description | Required |
 | ---- | ---- | ----------- | -------- |
 | id | integer | Unique order id. | No |
+| uuid | string | Unique order UUID. | No |
 | side | string | Either 'sell' or 'buy'. | No |
 | ord_type | string | Type of order, either 'limit' or 'market'. | No |
 | price | double | Price for each unit. e.g.If you want to sell/buy 1 btc at 3000 usd, the price is '3000.0' | No |
